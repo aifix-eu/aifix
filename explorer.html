@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qualitative Data Explorer · AIFIX</title>
+<meta name="description" content="Findings from AIFIX stakeholder interviews at six sites: the barriers and facilitators to implementing federated AI in health care.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=12">
+</head>
+<body>
+
+<header class="site-header" id="hdr">
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="AIFIX home"><img src="assets/aifix-icon.png" alt="" width="256" height="256">AIFIX</a>
+    <nav aria-label="Main">
+      <ul id="menu">
+        <li><a href="index.html#project">Project</a></li>
+        <li><a href="index.html#partners">Partners</a></li>
+        <li><a href="explorer.html" class="on" aria-current="page">Data explorer</a></li>
+        <li><a href="outcomes.html">Outcomes</a></li>
+        <li><a href="index.html#team">Team</a></li>
+      </ul>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="page-hero">
+  <div class="wrap">
+    <a class="crumb reveal" href="index.html">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Back to AIFIX</a>
+    <h1 class="reveal d1">Qualitative data explorer</h1>
+    <p class="lead reveal d2">We interviewed stakeholders at all six sites about the barriers and facilitators to implementing federated AI in health care. The interviews were coded with the updated Consolidated Framework for Implementation Research (CFIR), plus an ethics-by-design subconstruct.</p>
+    <div class="hero-stats reveal d3">
+      <div><b>24</b>stakeholders interviewed</div>
+      <div><b>6</b>countries</div>
+      <div><b>430</b>coded excerpts</div>
+      <div><b>41</b>CFIR constructs</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head reveal">
+      <h2>Study design</h2>
+      <p class="lead">Stakeholder engagement runs in three phases. The data in this explorer comes from phase 1, the interviews.</p>
+    </div>
+    <div class="phases">
+      <div class="phase current reveal"><span class="n">1</span><div><h4>Semi-structured interviews</h4><p>Exploratory interviews across professional groups and countries, to find what helps or blocks adoption.</p><span class="pstat">Results shown below</span></div></div>
+      <div class="phase later reveal d1"><span class="n">2</span><div><h4>Co-creation focus groups</h4><p>Validate the themes from the interviews and define user, technical and organisational requirements.</p><span class="pstat">Upcoming</span></div></div>
+      <div class="phase later reveal d2"><span class="n">3</span><div><h4>Mixed-methods end-line survey</h4><p>Measure perceived usability, feasibility and readiness for adoption.</p><span class="pstat">Upcoming</span></div></div>
+    </div>
+
+    <p class="sub reveal">Participants</p>
+    <div class="grid-3" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+      <div class="card reveal"><h3>IT and data managers</h3><p class="small" style="margin:8px 0 0">Technical feasibility, computational load and security.</p></div>
+      <div class="card reveal d1"><h3>AI developers</h3><p class="small" style="margin:8px 0 0">Implementation architecture and cross-site data orchestration.</p></div>
+      <div class="card reveal d2"><h3>Clinicians and researchers</h3><p class="small" style="margin:8px 0 0">Interface, workflow integration and clinical use.</p></div>
+      <div class="card reveal d3"><h3>Healthcare managers</h3><p class="small" style="margin:8px 0 0">Organisational readiness, resources and governance.</p></div>
+      <div class="card reveal d4"><h3>Legal and ethics experts</h3><p class="small" style="margin:8px 0 0">Ethics, compliance, intellectual property and data-sharing agreements.</p></div>
+    </div>
+
+  </div>
+</section>
+
+<section id="findings" class="xsec">
+  <div class="wrap">
+    <div class="head">
+      <h2>Findings</h2>
+      <p class="lead">Filter by country, participant sector and CFIR domain. Hover over the network to read quotes, click a node to read all of them, or switch to see which topics came up as barriers and which as facilitators.</p>
+      <p class="disclaimer">Findings are preliminary and represent research in progress.</p>
+    </div>
+
+    <p id="xLoading" class="xloading"><span></span>Loading the explorer…</p>
+    <div id="xApp" class="xapp" hidden>
+      <div class="xbar" aria-label="Filters">
+        <div class="fgroup" data-key="countries"><button type="button" class="fbtn" aria-expanded="false" aria-controls="fCountry">Country <b></b></button><div class="fpanel" id="fCountry" hidden></div></div>
+        <div class="fgroup" data-key="sectors"><button type="button" class="fbtn" aria-expanded="false" aria-controls="fSector">Sector <b></b></button><div class="fpanel" id="fSector" hidden></div></div>
+        <div class="fgroup" data-key="domains"><button type="button" class="fbtn" aria-expanded="false" aria-controls="fDomain">Domain <b></b></button><div class="fpanel" id="fDomain" hidden></div></div>
+        <button type="button" id="fReset" class="freset" hidden>Reset</button>
+        <div class="metrics">
+          <div><b id="mParticipants">–</b>participants</div>
+          <div><b id="mCountries">–</b>countries</div>
+          <div><b id="mExcerpts">–</b>excerpts</div>
+          <div><b id="mConstructs">–</b>constructs</div>
+        </div>
+      </div>
+
+      <div id="siteList" class="site-strip" aria-label="Study sites"></div>
+
+      <p id="emptyMsg" class="warn" hidden>No data matches the current filters.</p>
+
+      <div id="tool" class="tool">
+        <div class="tool-head">
+          <div class="xtabs" role="tablist" aria-label="Explorer views">
+            <button type="button" role="tab" data-tab="network" aria-selected="true">Quotes network</button>
+            <button type="button" role="tab" data-tab="bf" aria-selected="false">Barriers &amp; facilitators</button>
+          </div>
+          <div class="opts" id="netOpts">
+            <label>Quotes on hover <input type="range" id="oQuotes" min="1" max="10" value="3"><b id="oQuotesV">3</b></label>
+            <label>Characters <input type="range" id="oChars" min="100" max="600" step="50" value="250"><b id="oCharsV">250</b></label>
+            <label class="check"><input type="checkbox" id="oLabels" checked> Labels</label>
+          </div>
+        </div>
+
+        <div id="paneNetwork">
+          <div class="net-wrap">
+            <div class="zoom" role="group" aria-label="Zoom">
+              <button type="button" data-z="in" aria-label="Zoom in">+</button>
+              <button type="button" data-z="out" aria-label="Zoom out">&minus;</button>
+              <button type="button" data-z="reset" aria-label="Reset view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+            </div>
+            <div class="net-plot"><div id="network"></div></div>
+          </div>
+          <p class="net-hint">Large circles are CFIR domains; small ones are constructs, sized by number of excerpts. Hover to preview quotes, click to read them all, drag to pan.</p>
+          <div id="quotes" class="quotes" hidden></div>
+        </div>
+
+        <div id="paneBF" hidden>
+          <div id="bf"></div>
+        </div>
+      </div>
+    </div>
+
+    <p class="credit-line">Developed by Amelia Jiménez-Sánchez</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="index.html"><img src="assets/aifix-icon.png" alt="" width="256" height="256">AIFIX</a>
+        <p>Inclusive Artificial Intelligence using Adaptive Federated Learning across high- and low-resource settings.</p>
+        <div class="logos">
+          <img src="assets/bcn-aim-logo.png" alt="BCN-AIM" width="242" height="80">
+          <img src="assets/universitat-barcelona-logo.png" alt="Universitat de Barcelona" width="300" height="85">
+        </div>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="index.html#project">Project</a></li>
+          <li><a href="index.html#partners">Partners</a></li>
+          <li><a href="explorer.html">Qualitative data explorer</a></li>
+          <li><a href="outcomes.html">Outcomes</a></li>
+          <li><a href="index.html#team">Team</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Related</h4>
+        <ul>
+          <li><a href="https://bcn-aim.org/" target="_blank" rel="noopener">BCN-AIM<small>Barcelona Artificial Intelligence in Medicine Lab</small></a></li>
+          <li><a href="https://fedder.ai/" target="_blank" rel="noopener">Fedder<small>Our federated AI platform</small></a></li>
+          <li><a href="https://aimix-erc.eu/" target="_blank" rel="noopener">AIMIX<small>ERC project from which AIFIX originates</small></a></li>
+          <li><a href="https://cordis.europa.eu/project/id/101213225" target="_blank" rel="noopener">AIFIX on CORDIS<small>EU project record</small></a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="eu"><svg class="eu-flag" viewBox="0 0 60 40" role="img" aria-label="Flag of the European Union"><rect width="60" height="40" fill="#039"/><g fill="#FC0"><polygon points="43.33,17.40 43.91,19.20 45.80,19.20 44.27,20.31 44.86,22.10 43.33,20.99 41.80,22.10 42.39,20.31 40.86,19.20 42.75,19.20"/><polygon points="41.54,24.06 42.13,25.86 44.02,25.86 42.49,26.97 43.07,28.77 41.54,27.66 40.02,28.77 40.60,26.97 39.07,25.86 40.96,25.86"/><polygon points="36.66,28.94 37.25,30.74 39.14,30.74 37.61,31.85 38.19,33.65 36.66,32.54 35.14,33.65 35.72,31.85 34.19,30.74 36.08,30.74"/><polygon points="30.00,30.73 30.58,32.53 32.47,32.53 30.94,33.64 31.53,35.43 30.00,34.32 28.47,35.43 29.06,33.64 27.53,32.53 29.42,32.53"/><polygon points="23.34,28.94 23.92,30.74 25.81,30.74 24.28,31.85 24.86,33.65 23.34,32.54 21.81,33.65 22.39,31.85 20.86,30.74 22.75,30.74"/><polygon points="18.46,24.06 19.04,25.86 20.93,25.86 19.40,26.97 19.98,28.77 18.46,27.66 16.93,28.77 17.51,26.97 15.98,25.86 17.87,25.86"/><polygon points="16.67,17.40 17.25,19.20 19.14,19.20 17.61,20.31 18.20,22.10 16.67,20.99 15.14,22.10 15.73,20.31 14.20,19.20 16.09,19.20"/><polygon points="18.46,10.74 19.04,12.53 20.93,12.53 19.40,13.64 19.98,15.44 18.46,14.33 16.93,15.44 17.51,13.64 15.98,12.53 17.87,12.53"/><polygon points="23.33,5.86 23.92,7.65 25.81,7.65 24.28,8.76 24.86,10.56 23.33,9.45 21.81,10.56 22.39,8.76 20.86,7.65 22.75,7.65"/><polygon points="30.00,4.07 30.58,5.87 32.47,5.87 30.94,6.98 31.53,8.77 30.00,7.66 28.47,8.77 29.06,6.98 27.53,5.87 29.42,5.87"/><polygon points="36.66,5.86 37.25,7.65 39.14,7.65 37.61,8.76 38.19,10.56 36.66,9.45 35.14,10.56 35.72,8.76 34.19,7.65 36.08,7.65"/><polygon points="41.54,10.73 42.13,12.53 44.02,12.53 42.49,13.64 43.07,15.44 41.54,14.33 40.02,15.44 40.60,13.64 39.07,12.53 40.96,12.53"/></g></svg><span>Funded by the European Union (ERC, AIFIX, 101213225). Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or the European Research Council Executive Agency. Neither the European Union nor the granting authority can be held responsible for them.</span></p>
+    <p class="webcredit">Web page developed by Sebastian Ibarra Arregui · <a href="mailto:sebastian.ibarra@ub.edu">sebastian.ibarra@ub.edu</a></p>
+    <div class="foot-end">
+      <span>© 2026 AIFIX · Universitat de Barcelona · BCN-AIM</span>
+          </div>
+  </div>
+</footer>
+
+<script src="assets/site.js?v=12"></script>
+<script src="https://cdn.plot.ly/plotly-basic-2.35.2.min.js" charset="utf-8" defer></script>
+<script src="assets/explorer.js?v=12" defer></script>
+</body>
+</html>

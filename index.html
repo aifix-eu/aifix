@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIFIX · Inclusive AI using adaptive federated learning</title>
+<meta name="description" content="AIFIX builds an adaptive federated AI platform for healthcare: hospitals with very different resources train models together, and patient data never leaves the site.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=12">
+</head>
+<body>
+
+<header class="site-header" id="hdr">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="AIFIX home"><img src="assets/aifix-icon.png" alt="" width="256" height="256">AIFIX</a>
+    <nav aria-label="Main">
+      <ul id="menu">
+        <li><a href="#project">Project</a></li>
+        <li><a href="#partners">Partners</a></li>
+        <li><a href="explorer.html">Data explorer</a></li>
+        <li><a href="outcomes.html">Outcomes</a></li>
+        <li><a href="#team">Team</a></li>
+      </ul>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="badge reveal"><b>ERC</b>Proof of Concept · Horizon Europe</div>
+      <h1 class="reveal d1">Federated AI that learns from
+        <span class="rotator" id="rotator" aria-live="polite">
+          <span class="on">every hospital</span>
+          <span>six countries</span>
+          <span>any hardware</span>
+          <span>every clinic</span>
+        </span>without moving patient data.</h1>
+      <p class="lead reveal d2"><em>Inclusive Artificial Intelligence using Adaptive Federated Learning across high- and low-resource settings.</em> Hospitals with very different resources train one model together. Each keeps its data on site and only shares what the model learned.</p>
+      <div class="actions reveal d3">
+        <a class="btn primary" href="#project">Explore the project
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn ghost" href="explorer.html">Qualitative data explorer</a>
+      </div>
+    </div>
+
+    <div class="reveal d2">
+      <svg class="net" viewBox="0 0 560 520" role="img" aria-labelledby="netT netD">
+        <title id="netT">The AIFIX federated network</title>
+        <desc id="netD">Six partner nodes around a shared global model hosted by the Universitat de Barcelona on the Fedder platform. Guatemala, Nepal, the UAE and Kenya are connected and exchange model updates with it; Spain and Denmark are joining.</desc>
+        <!-- links -->
+        <path id="pGT" class="link live" d="M88 300 L280 262"/>
+        <path id="pNP" class="link live" d="M480 178 L280 262"/>
+        <path id="pAE" class="link live" d="M462 372 L280 262"/>
+        <path class="link pending" d="M188 108 L280 262"/>
+        <path class="link pending" d="M372 86 L280 262"/>
+        <path id="pKE" class="link live" d="M226 448 L280 262"/>
+
+        <!-- pulses: amber = local update going up, teal = global model coming back -->
+        <g class="pulse">
+          <circle r="5" class="up"><animateMotion dur="2.6s" repeatCount="indefinite" path="M88 300 L280 262"/></circle>
+          <circle r="4" class="down"><animateMotion dur="2.6s" begin="1.3s" repeatCount="indefinite" path="M280 262 L88 300"/></circle>
+          <circle r="5" class="up"><animateMotion dur="3.4s" begin=".6s" repeatCount="indefinite" path="M480 178 L280 262"/></circle>
+          <circle r="4" class="down"><animateMotion dur="3.4s" begin="2.3s" repeatCount="indefinite" path="M280 262 L480 178"/></circle>
+          <circle r="5" class="up"><animateMotion dur="2.2s" begin="1s" repeatCount="indefinite" path="M462 372 L280 262"/></circle>
+          <circle r="4" class="down"><animateMotion dur="2.2s" begin="2.1s" repeatCount="indefinite" path="M280 262 L462 372"/></circle>
+          <circle r="5" class="up"><animateMotion dur="3s" begin="1.6s" repeatCount="indefinite" path="M226 448 L280 262"/></circle>
+          <circle r="4" class="down"><animateMotion dur="3s" begin=".2s" repeatCount="indefinite" path="M280 262 L226 448"/></circle>
+        </g>
+
+        <!-- hub: global model, hosted by UB on Fedder -->
+        <circle class="hub-ring" cx="280" cy="262" r="70" stroke-width="1.5"/>
+        <circle class="hub-ring b" cx="280" cy="262" r="70" stroke-width="1.5"/>
+        <circle class="hub" cx="280" cy="262" r="68"/>
+        <image href="assets/ub-shield.png" x="236" y="222" width="34" height="50"><title>Universitat de Barcelona</title></image>
+        <line x1="281" y1="228" x2="281" y2="266" stroke="#D5E2E8" stroke-width="1.2"/>
+        <image href="assets/fedder-feather.svg" x="291" y="222" width="40" height="50"><title>Fedder</title></image>
+        <text class="hub-t" x="281" y="298" text-anchor="middle">Global model</text>
+
+        <!-- nodes -->
+        <g class="node"><circle class="ring" cx="88" cy="300" r="22"/><circle class="core" cx="88" cy="300" r="7"/>
+          <text x="88" y="345" text-anchor="middle">Guatemala</text><text class="inst" x="88" y="362" text-anchor="middle">Universidad Galileo</text></g>
+        <g class="node"><circle class="ring" cx="480" cy="178" r="22"/><circle class="core" cx="480" cy="178" r="7"/>
+          <text x="480" y="134" text-anchor="middle">Nepal</text><text class="inst" x="480" y="151" text-anchor="middle">NAAMII</text></g>
+        <g class="node"><circle class="ring" cx="462" cy="372" r="22"/><circle class="core" cx="462" cy="372" r="7"/>
+          <text x="462" y="417" text-anchor="middle">UAE</text><text class="inst" x="462" y="434" text-anchor="middle">MBZUAI</text></g>
+        <g class="node pending"><circle class="ring" cx="188" cy="108" r="20"/><circle class="core" cx="188" cy="108" r="6"/>
+          <text x="188" y="66" text-anchor="middle">Spain</text><text class="inst" x="188" y="83" text-anchor="middle">BCNatal</text></g>
+        <g class="node pending"><circle class="ring" cx="372" cy="86" r="20"/><circle class="core" cx="372" cy="86" r="6"/>
+          <text x="372" y="44" text-anchor="middle">Denmark</text><text class="inst" x="372" y="61" text-anchor="middle">DTU</text></g>
+        <g class="node"><circle class="ring" cx="226" cy="448" r="22"/><circle class="core" cx="226" cy="448" r="7"/>
+          <text x="226" y="491" text-anchor="middle">Kenya</text><text class="inst" x="226" y="508" text-anchor="middle">Aga Khan University</text></g>
+      </svg>
+      <div class="legend">
+        <span><i style="background:#F2B544"></i>Local update</span>
+        <span><i style="background:#3FCBDB"></i>Global model</span>
+        <span><i style="background:transparent;border:1.5px dashed rgba(255,255,255,.5)"></i>Joining</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="band">
+  <div class="wrap">
+    <div class="stats" aria-label="Project at a glance">
+      <div class="stat reveal"><b data-count="6">6</b><span>partner institutions on four continents</span></div>
+      <div class="stat reveal d1"><b data-count="4">4</b><span>nodes already connected to the network</span></div>
+      <div class="stat reveal d2"><b data-count="270">270</b><span>patients with gestational-age labels</span></div>
+      <div class="stat reveal d3"><b data-count="2598">2,598</b><span>labelled blind-sweep ultrasound videos</span></div>
+    </div>
+    <div class="coord">
+      <span>Coordinated by</span>
+      <img src="assets/bcn-aim-logo.png" alt="BCN-AIM, Artificial Intelligence in Medicine" width="242" height="80">
+      <img src="assets/universitat-barcelona-logo.png" alt="Universitat de Barcelona" width="300" height="85">
+    </div>
+  </div>
+</div>
+
+<!-- PROJECT -->
+<section id="project">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2>About the project</h2>
+      <p class="lead">Most medical AI is built where the data and the computing power are. AIFIX lets hospitals with far fewer resources help train it too, without sending their data anywhere.</p>
+    </div>
+
+    <div class="why reveal">
+      <div>
+        <h3>The gap</h3>
+        <ul>
+          <li>AI development is concentrated in <strong>high-income countries</strong>.</li>
+          <li>Hospitals in low- and middle-income countries struggle to <strong>access AI</strong>.</li>
+          <li><strong>Privacy and governance</strong> rules make medical data hard to share.</li>
+          <li>Limited <strong>computing infrastructure</strong> leaves many hospitals out.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>What we want to achieve</h3>
+        <ul>
+          <li>AI development that any hospital can take part in.</li>
+          <li>Global collaboration on medical AI that keeps data private.</li>
+          <li>Fairer access to care in resource-limited settings.</li>
+          <li>New room for AI innovation where it is needed most.</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="sub reveal">Approach</p>
+    <div class="grid-2">
+      <article class="card pillar reveal">
+        <span class="tag">Technology</span>
+        <h3>Adaptive federated learning</h3>
+        <p>Train AI together without sharing patient data.</p>
+        <ul>
+          <li>Models train locally at each hospital</li>
+          <li>Only model updates are shared, never data</li>
+          <li>Adapts to each site’s hardware, from GPU servers to laptops</li>
+          <li>Easy to operate without deep technical expertise</li>
+        </ul>
+      </article>
+      <article class="card pillar dark reveal d1">
+        <span class="tag">Clinical use case</span>
+        <h3>Gestational age from ultrasound</h3>
+        <p>AI that estimates how far along a pregnancy is from simple blind-sweep ultrasound videos.</p>
+        <ul>
+          <li>A key measure for fetal health assessment</li>
+          <li>Often missing in low-resource settings</li>
+          <li>Makes pregnancy monitoring accessible with portable devices</li>
+          <li>Studied with collaborators in Europe, Africa and Asia</li>
+        </ul>
+      </article>
+    </div>
+    <div class="origin reveal">
+      <a class="origin-logo" href="https://aimix-erc.eu/" target="_blank" rel="noopener"><img src="assets/aimix-logo.png" alt="AIMIX" width="748" height="270" loading="lazy"></a>
+      <p>AIFIX builds on <strong>AIMIX</strong>, which develops inclusive AI for affordable ultrasound-based maternal health screening in low-resource settings.</p>
+      <a class="btn outline" href="https://aimix-erc.eu/" target="_blank" rel="noopener">Visit AIMIX</a>
+    </div>
+
+    <p class="sub reveal">How it works</p>
+    <div class="flow">
+      <div class="step reveal">
+        <div class="num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+        <h4>Data stays on site</h4>
+        <p>Each hospital keeps its ultrasound videos and labels on its own machines.</p>
+      </div>
+      <div class="step reveal d1">
+        <div class="num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div>
+        <h4>Train locally</h4>
+        <p>The model learns on local data, sized to the site’s hardware.</p>
+      </div>
+      <div class="step reveal d2">
+        <div class="num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></div>
+        <h4>Share updates only</h4>
+        <p>Nodes send what the model learned, whenever their connection allows.</p>
+      </div>
+      <div class="step reveal d3">
+        <div class="num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/></svg></div>
+        <h4>One better model</h4>
+        <p>Updates are combined into a global model that every partner benefits from.</p>
+      </div>
+    </div>
+
+    <p class="sub reveal">Technical details</p>
+    <div class="reveal">
+      <div class="tabs" role="tablist" aria-label="Project details">
+        <button role="tab" id="t-platform" aria-controls="p-platform" aria-selected="true">Platform</button>
+        <button role="tab" id="t-model" aria-controls="p-model" aria-selected="false" tabindex="-1">Model</button>
+        <button role="tab" id="t-challenges" aria-controls="p-challenges" aria-selected="false" tabindex="-1">Challenges</button>
+        <button role="tab" id="t-roadmap" aria-controls="p-roadmap" aria-selected="false" tabindex="-1">Roadmap</button>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p-platform" aria-labelledby="t-platform">
+        <div class="grid-3">
+          <div class="card">
+            <div class="code">FLC</div>
+            <h3>Federated learning core</h3>
+            <ul class="ticks">
+              <li>Runs the federated learning algorithms</li>
+              <li>Trains models on local hospital data</li>
+              <li>Sends model updates, never data</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="code">FEM</div>
+            <h3>Federated execution manager</h3>
+            <ul class="ticks">
+              <li>Orchestrates training across all nodes</li>
+              <li>Handles tasks, security and authentication</li>
+              <li>Aggregates updates into the global model</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="code">FWA</div>
+            <h3>Federated web application</h3>
+            <ul class="ticks">
+              <li>Run and monitor experiments without coding</li>
+              <li>See results, metrics and models</li>
+              <li>Secure, role-based sign-in</li>
+            </ul>
+          </div>
+        </div>
+        <div class="note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>
+          <span>Built on the <a href="https://fedder.ai/" target="_blank" rel="noopener">Fedder</a> platform. Every connection is encrypted (TLS and SSL), access goes through OAuth2 and Keycloak, and each node has its own credentials.</span>
+        </div>
+        <div class="chips"><span>Flower</span><span>gRPC</span><span>FastAPI</span><span>RabbitMQ</span><span>MongoDB</span><span>Docker</span><span>Keycloak</span><span>React</span><span>Pyodide</span></div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p-model" aria-labelledby="t-model" hidden>
+        <div class="pipe">
+          <div><b>Blind sweep</b><span>Short ultrasound video from a standard or portable probe (DICOM or MP4).</span></div>
+          <div><b>Frame selection</b><span>Blank and off-skin frames are dropped; 8 good frames are kept at 224 × 224.</span></div>
+          <div><b>Encoder</b><span>A lightweight MobileNetV2 turns each frame into a feature vector.</span></div>
+          <div><b>Sweep summary</b><span>The 8 frame vectors are averaged into one representation.</span></div>
+          <div><b>GA estimate</b><span>A small regression head predicts gestational age in days.</span></div>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><b>&lt; 14 days</b>Target mean absolute error for the federated model</div>
+          <div class="kpi"><b>9.6 days</b>Centralised baseline it is measured against</div>
+          <div class="kpi"><b>8 GB RAM</b>Runs on a CPU-only laptop, no GPU needed</div>
+          <div class="kpi"><b>3.4 M</b>Encoder parameters, about 7× smaller than ResNet-50</div>
+        </div>
+        <div class="note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <span><strong>Nobody waits for the slowest node.</strong> Training is asynchronous: a node on 4G contributes when it can, a fast node contributes more, and results that are too out of date are discounted or dropped.</span>
+        </div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p-challenges" aria-labelledby="t-challenges" hidden>
+        <div class="grid-2">
+          <div class="card chal">
+            <h3><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a15 15 0 0 1 20 0M5 13a10 10 0 0 1 14 0M8.5 16.5a5 5 0 0 1 7 0"/><circle cx="12" cy="20" r="1"/></svg></span>Connectivity and hardware</h3>
+            <dl>
+              <dt>Nodes can’t stay online all the time</dt><dd>Asynchronous training with local checkpoints; updates upload once the link returns.</dd>
+              <dt>From GPU servers to CPU-only laptops</dt><dd>Hardware is detected at install and each node gets a matching profile.</dd>
+              <dt>Some institutions block Docker</dt><dd>The platform is becoming container-engine agnostic, with Podman under validation.</dd>
+            </dl>
+          </div>
+          <div class="card chal">
+            <h3><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>Data availability and quality</h3>
+            <dl>
+              <dt>Not every node has labelled data</dt><dd>Unlabelled data is used to pretrain the encoder, which labelled nodes then reuse.</dd>
+              <dt>Different devices and protocols</dt><dd>Each node is fingerprinted and frames are harmonised before training.</dd>
+              <dt>Inconsistent dating methods</dt><dd>Dating method is recorded per node and label noise is allowed for.</dd>
+            </dl>
+          </div>
+          <div class="card chal">
+            <h3><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9zM9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"/></svg></span>Model architecture</h3>
+            <dl>
+              <dt>One architecture doesn’t suit every node</dt><dd>Tiered backbones, from ResNet-50 on capable nodes to MobileNet on the most limited.</dd>
+              <dt>Choosing the right default</dt><dd>A direct comparison weighs accuracy against training time, memory and update size.</dd>
+            </dl>
+          </div>
+          <div class="card chal">
+            <h3><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>Security and governance</h3>
+            <dl>
+              <dt>IT departments need their own approval</dt><dd>An independent security assessment is shared ahead of each partner’s review.</dd>
+              <dt>Ready-to-install checks</dt><dd>Installation first checks OS, CPU, RAM, GPU, ports and data access.</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p-roadmap" aria-labelledby="t-roadmap" hidden>
+        <div class="road">
+          <div><small>Phase 1</small><h4>Node engagement</h4><p>Bring partner institutions on board and prepare data and approvals.</p></div>
+          <div><small>Phase 2</small><h4>Technical pilot</h4><p>Validate the federated platform across connected nodes.</p></div>
+          <div><small>Phase 3</small><h4>Results and impact</h4><p>Evaluate results and engage stakeholders.</p><span class="ms">1st publication</span></div>
+          <div><small>Phase 4</small><h4>Governance and market</h4><p>Federated-learning governance, business plan and market strategy.</p><span class="ms">2nd publication</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PARTNERS -->
+<section id="partners">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2>Partners</h2>
+      <p class="lead">Each partner runs a federated node: it keeps its own data on site and trains on it locally. Four nodes are connected today and two more are joining.</p>
+    </div>
+    <figure class="map reveal" style="margin-left:0;margin-right:0">
+      <img src="assets/nodes-map.png" alt="Map of the six AIFIX partner nodes: Guatemala, Spain, Denmark, Kenya, UAE and Nepal" width="1630" height="785" loading="lazy">
+    </figure>
+    <div class="grid-3">
+      <article class="card partner reveal">
+        <div class="top"><span class="cc">Guatemala</span><span class="status live">Connected</span></div>
+        <div class="plogo"><img src="assets/partners/galileo.png" alt="" width="172" height="66" loading="lazy"></div>
+        <h3>Universidad Galileo</h3>
+        <p class="city">Guatemala City</p>
+        <dl>
+          <div><dt>Data</dt><dd>798 sweeps from 70 patients</dd></div>
+        </dl>
+      </article>
+      <article class="card partner reveal d1">
+        <div class="top"><span class="cc">Nepal</span><span class="status live">Connected</span></div>
+        <div class="plogo"><img src="assets/partners/naamii.svg" alt="" width="1234" height="415" loading="lazy"></div>
+        <h3>NAAMII</h3>
+        <p class="city">Nepal Applied Mathematics and Informatics Institute for Research, Lalitpur</p>
+        <dl>
+          <div><dt>Data</dt><dd>1,800 sweeps from 200 patients</dd></div>
+        </dl>
+      </article>
+      <article class="card partner reveal d2">
+        <div class="top"><span class="cc">United Arab Emirates</span><span class="status live">Connected</span></div>
+        <div class="plogo"><img src="assets/partners/mbzuai.svg" alt="" width="220" height="62" loading="lazy"></div>
+        <h3>MBZUAI</h3>
+        <p class="city">Mohamed bin Zayed University of Artificial Intelligence, Abu Dhabi</p>
+        <dl>
+          <div><dt>Data</dt><dd>262 sweeps and 1,969 first-trimester frames</dd></div>
+        </dl>
+      </article>
+      <article class="card partner reveal">
+        <div class="top"><span class="cc">Spain</span><span class="status">Joining</span></div>
+        <div class="plogo"><img src="assets/partners/bcnatal.png" alt="" width="300" height="107" loading="lazy"></div>
+        <h3>BCNatal</h3>
+        <p class="city">Hospital Clínic, Barcelona</p>
+        <dl>
+          <div><dt>Data</dt><dd>About 1,000 patients, ~9 sweeps each</dd></div>
+        </dl>
+      </article>
+      <article class="card partner reveal d1">
+        <div class="top"><span class="cc">Denmark</span><span class="status">Joining</span></div>
+        <div class="plogo"><img src="assets/partners/dtu.svg" alt="" width="49" height="71" loading="lazy"></div>
+        <h3>DTU</h3>
+        <p class="city">Technical University of Denmark, Copenhagen</p>
+        <dl>
+          <div><dt>Data</dt><dd>48 patients, about 100 sweeps</dd></div>
+        </dl>
+      </article>
+      <article class="card partner reveal d2">
+        <div class="top"><span class="cc">Kenya</span><span class="status live">Connected</span></div>
+        <div class="plogo"><img src="assets/partners/aku.png" alt="" width="369" height="181" loading="lazy"></div>
+        <h3>Aga Khan University</h3>
+        <p class="city">Nairobi</p>
+        <dl>
+          <div><dt>Data</dt><dd>2,018 patients, 1,779 sweeps from Nairobi and Rabai</dd></div>
+        </dl>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- EXPLORER -->
+<section id="qualitative">
+  <div class="wrap">
+    <a class="teaser reveal" href="explorer.html">
+      <div>
+        <p class="eyebrow">Stakeholder interviews</p>
+        <h2>Qualitative data explorer</h2>
+        <p class="lead">We interviewed clinicians, engineers, managers and legal experts at all six sites about what helps and what blocks federated AI in their hospitals. Explore what they told us.</p>
+        <span class="btn primary">Open the explorer
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div>
+      <div class="teaser-stats">
+        <div><b>24</b><span>stakeholders interviewed</span></div>
+        <div><b>6</b><span>countries</span></div>
+        <div><b>430</b><span>coded excerpts</span></div>
+        <div><b>41</b><span>CFIR constructs</span></div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2>Team behind AIFIX</h2>
+    </div>
+    <div class="team">
+      <figure class="member reveal"><img src="assets/team-karim-lekadir.jpg" alt="" width="264" height="264" loading="lazy"><figcaption><strong>Karim Lekadir</strong><span>Principal Investigator</span></figcaption></figure>
+      <figure class="member lead-role reveal d1"><img src="assets/team-sebastian-ibarra.jpg" alt="" width="264" height="264" loading="lazy"><figcaption><strong>Sebastian Ibarra</strong><span>Technical Lead</span></figcaption></figure>
+      <figure class="member lead-role reveal d2"><img src="assets/team-sinead-rankin.webp" alt="" width="1206" height="1130" loading="lazy" style="object-position:50% 30%"><figcaption><strong>Sinéad Rankin</strong><span>Qualitative Research Lead</span></figcaption></figure>
+      <figure class="member reveal d3"><img src="assets/team-laura-arbelaez-ossa.jpg" alt="" width="300" height="300" loading="lazy"><figcaption><strong>Laura Arbelaez Ossa</strong><span>Social Science and Ethics Lead</span></figcaption></figure>
+      <figure class="member reveal d3"><img src="assets/team-sylvia-dyballa.jpg" alt="" width="264" height="264" loading="lazy"><figcaption><strong>Sylvia Dyballa</strong><span>Scientific Associate</span></figcaption></figure>
+      <figure class="member reveal"><img src="assets/team-xenia-puig.jpg" alt="" width="264" height="264" loading="lazy"><figcaption><strong>Xènia Puig</strong><span>Project Manager</span></figcaption></figure>
+      <figure class="member reveal d1"><img src="assets/team-carlos-martin.jpg" alt="" width="264" height="264" loading="lazy"><figcaption><strong>Carlos Martin</strong><span>Postdoctoral Researcher</span></figcaption></figure>
+      <figure class="member reveal d2"><img src="assets/team-amelia-jimenez-sanchez.png" alt="" width="300" height="300" loading="lazy"><figcaption><strong>Amelia Jiménez-Sánchez</strong><span>Postdoctoral Researcher</span></figcaption></figure>
+    </div>
+
+    <div class="contact reveal" id="contact">
+      <div>
+        <h3>Contact us</h3>
+        <address>Universitat de Barcelona<br>Dept. Matemàtiques i Informàtica<br>Gran Via de les Corts Catalanes, 585<br>08007 Barcelona, Spain</address>
+      </div>
+      <div class="contact-people">
+        <a href="mailto:sebastian.ibarra@ub.edu"><strong>Sebastian Ibarra</strong><span>Technical Lead</span><em>sebastian.ibarra@ub.edu</em></a>
+        <a href="mailto:sinead.rankin@ub.edu"><strong>Sinéad Rankin</strong><span>Qualitative Research Lead</span><em>sinead.rankin@ub.edu</em></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="#top"><img src="assets/aifix-icon.png" alt="" width="256" height="256">AIFIX</a>
+        <p>Inclusive Artificial Intelligence using Adaptive Federated Learning across high- and low-resource settings.</p>
+        <div class="logos">
+          <img src="assets/bcn-aim-logo.png" alt="BCN-AIM" width="242" height="80">
+          <img src="assets/universitat-barcelona-logo.png" alt="Universitat de Barcelona" width="300" height="85">
+        </div>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#project">Project</a></li>
+          <li><a href="#partners">Partners</a></li>
+          <li><a href="explorer.html">Qualitative data explorer</a></li>
+          <li><a href="outcomes.html">Outcomes</a></li>
+          <li><a href="#team">Team</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Related</h4>
+        <ul>
+          <li><a href="https://bcn-aim.org/" target="_blank" rel="noopener">BCN-AIM<small>Barcelona Artificial Intelligence in Medicine Lab</small></a></li>
+          <li><a href="https://fedder.ai/" target="_blank" rel="noopener">Fedder<small>Our federated AI platform</small></a></li>
+          <li><a href="https://aimix-erc.eu/" target="_blank" rel="noopener">AIMIX<small>ERC project from which AIFIX originates</small></a></li>
+          <li><a href="https://cordis.europa.eu/project/id/101213225" target="_blank" rel="noopener">AIFIX on CORDIS<small>EU project record</small></a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="eu"><svg class="eu-flag" viewBox="0 0 60 40" role="img" aria-label="Flag of the European Union"><rect width="60" height="40" fill="#039"/><g fill="#FC0"><polygon points="43.33,17.40 43.91,19.20 45.80,19.20 44.27,20.31 44.86,22.10 43.33,20.99 41.80,22.10 42.39,20.31 40.86,19.20 42.75,19.20"/><polygon points="41.54,24.06 42.13,25.86 44.02,25.86 42.49,26.97 43.07,28.77 41.54,27.66 40.02,28.77 40.60,26.97 39.07,25.86 40.96,25.86"/><polygon points="36.66,28.94 37.25,30.74 39.14,30.74 37.61,31.85 38.19,33.65 36.66,32.54 35.14,33.65 35.72,31.85 34.19,30.74 36.08,30.74"/><polygon points="30.00,30.73 30.58,32.53 32.47,32.53 30.94,33.64 31.53,35.43 30.00,34.32 28.47,35.43 29.06,33.64 27.53,32.53 29.42,32.53"/><polygon points="23.34,28.94 23.92,30.74 25.81,30.74 24.28,31.85 24.86,33.65 23.34,32.54 21.81,33.65 22.39,31.85 20.86,30.74 22.75,30.74"/><polygon points="18.46,24.06 19.04,25.86 20.93,25.86 19.40,26.97 19.98,28.77 18.46,27.66 16.93,28.77 17.51,26.97 15.98,25.86 17.87,25.86"/><polygon points="16.67,17.40 17.25,19.20 19.14,19.20 17.61,20.31 18.20,22.10 16.67,20.99 15.14,22.10 15.73,20.31 14.20,19.20 16.09,19.20"/><polygon points="18.46,10.74 19.04,12.53 20.93,12.53 19.40,13.64 19.98,15.44 18.46,14.33 16.93,15.44 17.51,13.64 15.98,12.53 17.87,12.53"/><polygon points="23.33,5.86 23.92,7.65 25.81,7.65 24.28,8.76 24.86,10.56 23.33,9.45 21.81,10.56 22.39,8.76 20.86,7.65 22.75,7.65"/><polygon points="30.00,4.07 30.58,5.87 32.47,5.87 30.94,6.98 31.53,8.77 30.00,7.66 28.47,8.77 29.06,6.98 27.53,5.87 29.42,5.87"/><polygon points="36.66,5.86 37.25,7.65 39.14,7.65 37.61,8.76 38.19,10.56 36.66,9.45 35.14,10.56 35.72,8.76 34.19,7.65 36.08,7.65"/><polygon points="41.54,10.73 42.13,12.53 44.02,12.53 42.49,13.64 43.07,15.44 41.54,14.33 40.02,15.44 40.60,13.64 39.07,12.53 40.96,12.53"/></g></svg><span>Funded by the European Union (ERC, AIFIX, 101213225). Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or the European Research Council Executive Agency. Neither the European Union nor the granting authority can be held responsible for them.</span></p>
+    <p class="webcredit">Web page developed by Sebastian Ibarra Arregui · <a href="mailto:sebastian.ibarra@ub.edu">sebastian.ibarra@ub.edu</a></p>
+    <div class="foot-end">
+      <span>© 2026 AIFIX · Universitat de Barcelona · BCN-AIM</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js?v=12"></script>
+</body>
+</html>
